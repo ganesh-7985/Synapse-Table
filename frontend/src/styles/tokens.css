@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --surface-0: #050814;
+  --surface-1: #080d1f;
+  --surface-2: rgba(255, 255, 255, 0.04);
+  --border-glass: rgba(255, 255, 255, 0.08);
+  --accent: #22d3ee;
+  --accent-strong: #06b6d4;
+  --text: #e2e8f0;
+  --text-dim: #94a3b8;
+  --role-patho: #60a5fa;
+  --role-chef: #f97316;
+  --role-anchor: #a78bfa;
+  --role-lead: #22d3ee;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(1200px 600px at 10% -20%, rgba(34, 211, 238, 0.08), transparent 60%),
+    radial-gradient(900px 500px at 120% 10%, rgba(167, 139, 250, 0.07), transparent 60%),
+    var(--surface-0);
+  min-height: 100vh;
+}
+
+/* Glass surface */
+.glass {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01));
+  border: 1px solid var(--border-glass);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+
+/* Universal visible focus ring for keyboard users (WCAG 2.4.7) */
+*:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Respect reduced-motion + high-contrast */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --border-glass: rgba(255, 255, 255, 0.25);
+    --text-dim: #cbd5e1;
+  }
+}
+
+/* Typography defaults */
+h1,
+h2,
+h3 {
+  font-family: "Inter Tight", system-ui, sans-serif;
+  letter-spacing: -0.01em;
+}
+
+code,
+.mono {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* Caret + selection */
+::selection {
+  background: rgba(34, 211, 238, 0.3);
+  color: #fff;
+}
+
+/* Scrollbar (subtle, accessible) */
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(34, 211, 238, 0.35);
+}

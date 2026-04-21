@@ -1,0 +1,29 @@
+rules_version = '2';
+
+// Synapse-Table Firestore rules.
+//
+// Client SDKs MUST NOT write directly — the backend service account is the
+// only writer. Reads are scoped to the session_id supplied by the caller.
+// When Firebase Auth is wired up, replace `resource.data.meta.session_id ==
+// sessionIdFromQuery()` with `request.auth.uid == resource.data.meta.uid`
+// (one-line change, by design).
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /debates/{debateId} {
+      // Deny all client writes outright. The backend uses a service account
+      // credential path that bypasses these rules.
+      allow write: if false;
+
+      // Anonymous-session demo: callers may fetch a debate if they pass the
+      // same session id it was created under, via a `session` query param
+      // the backend proxies. Until that query plumbing exists, default-deny.
+      allow read: if false;
+
+      match /turns/{turnId} {
+        allow read, write: if false;
+      }
+    }
+  }
+}

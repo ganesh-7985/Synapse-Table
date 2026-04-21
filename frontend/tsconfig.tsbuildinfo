@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/vite-env.d.ts","./src/components/agentcard.tsx","./src/components/contextform.tsx","./src/components/goldenprotocol.tsx","./src/components/synergygauge.tsx","./src/components/warroom.tsx","./src/hooks/usedebatestream.ts","./src/lib/api.ts","./src/lib/types.ts"],"version":"5.9.3"}
